@@ -237,7 +237,9 @@ PAGE = r"""<!doctype html>
     border:1px solid rgba(239,68,68,.35);background:rgba(239,68,68,.09);color:var(--red)}
   .empty{margin-top:18px;padding:26px 18px;border-radius:20px;text-align:center;
     border:1px dashed var(--line);background:linear-gradient(180deg,rgba(16,24,32,.9),rgba(12,20,28,.9))}
-  .empty .ico{font-size:30px;line-height:1;color:rgba(34,197,94,.75);margin-bottom:10px}
+  .empty .ico{width:46px;height:46px;margin:0 auto 12px;color:rgba(34,197,94,.8)}
+  .empty .ico svg{width:46px;height:46px;stroke:currentColor;fill:none;stroke-width:1.6}
+  .hintline{margin:9px 0 0;text-align:center;color:var(--dim);font-size:11.5px}
   .empty p{margin:0 0 14px;color:var(--dim);font-size:13.5px;line-height:1.9}
   .ghost{height:44px;padding:0 18px;border-radius:13px;background:rgba(34,197,94,.12);
     border:1px solid rgba(34,197,94,.35);color:#86efac;font-family:inherit;font-size:14px;
@@ -334,10 +336,11 @@ PAGE = r"""<!doctype html>
 
   <form id="form" autocomplete="off">
     <div class="field">
-      <input id="num" type="tel" inputmode="tel" placeholder="01xxxxxxxxx أو +20xxxxxxxxxx" dir="ltr" spellcheck="false" maxlength="20">
+      <input id="num" type="tel" inputmode="tel" placeholder="01001234567" dir="ltr" spellcheck="false" maxlength="20">
       <button type="button" class="paste" id="paste">لصق</button>
     </div>
     <button type="submit" class="go" id="go">افحص الرقم</button>
+    <p class="hintline">اكتبه من غير +20 أو بالكود الدولي، الاتنين شغالين.</p>
   </form>
 
   <div class="split" id="split">
@@ -354,7 +357,7 @@ PAGE = r"""<!doctype html>
   <div class="msg hidden" id="msg"></div>
 
   <section class="empty" id="empty">
-    <div class="ico">⌁</div>
+    <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
     <p>لسه مفيش رقم. اكتب رقمك فوق، أو جرّب مثال بسيط.</p>
     <button type="button" class="ghost" id="sample">جرّب 01001234567</button>
   </section>
