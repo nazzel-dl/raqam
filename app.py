@@ -267,7 +267,9 @@ PAGE = r"""<!doctype html>
 
   /* ---------- before / after ---------- */
   .ba{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
-  .ba h3{margin:0 0 10px;font-size:14px;color:var(--dim);font-weight:700}
+  .ba h3{margin:0 0 6px;font-size:14px;color:var(--dim);font-weight:700}
+  .bacap{margin:0 0 10px;color:var(--dim);font-size:11.5px;line-height:1.75}
+  .netcap{margin:10px 0 0;color:var(--dim);font-size:11.5px;line-height:1.75}
   .segs{display:flex;gap:6px;background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:4px}
   .segs button{flex:1;height:38px;border:0;border-radius:10px;background:transparent;color:var(--dim);
     font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:.25s}
@@ -371,10 +373,12 @@ PAGE = r"""<!doctype html>
       </div>
     </div>
     <div class="grid" id="cards"></div>
+    <p class="netcap" id="netcap">الشبكة دي هي الشبكة اللي الرقم اتسجل عليها أول مرة. مصر بتسمح لك تنقل شبكتك وتفضل بنفس الرقم، فمش بالضرورة دي شبكتك الحالية.</p>
     <div class="note hidden" id="note"></div>
 
     <div class="ba">
       <h3>قبل / بعد</h3>
+      <p class="bacap">ده توضيح لتأثير الخطوات اللي علّمت عليها، مش دليل إن أي بروفايل اتشال أو اتقفل فعلاً.</p>
       <div class="segs">
         <button type="button" id="segNow" class="on">دلوقتي</button>
         <button type="button" id="segAfter">بعد ما تخلّص الخطوات</button>
@@ -410,7 +414,7 @@ PAGE = r"""<!doctype html>
 
   <div class="honest">
     الموقع مش بيعرف صاحب الرقم ومش بيجيب اسم ولا حسابات سوشيال ولا بيانات مسرّبة، ومفيش أي رقم تقييم أو نسبة.
-    كل اللي بيقولك عليه هو حاجات خطة الترقيم العامة (البلد والشبكة ونوع الخط) وخطوات الإزالة والقفل اللي انت بتعملها بنفسك.
+    كل اللي بيقولك عليه هو حاجات خطة الترقيم العامة (البلد والشبكة الأصلية ونوع الخط) وخطوات الإزالة والقفل اللي انت بتعملها بنفسك.
   </div>
 
   <footer>
@@ -623,7 +627,7 @@ PAGE = r"""<!doctype html>
     var parts = d.parts || {};
     var html = '';
     html += card('globe', 'البلد', esc(d.country), false, 0);
-    html += card('signal', 'الشبكة / المشغّل', esc(d.carrier), false, 70);
+    html += card('signal', 'الشبكة الأصلية', esc(d.carrier), false, 70);
     html += card('sim', 'نوع الخط', esc(d.type), false, 140);
     html += card('pin', 'المنطقة', esc(d.region || 'مش محددة في خطة الترقيم'), false, 210);
     html += card('hash', 'التقسيم', esc((parts.cc || '') + ' · ' + (parts.prefix || '') + ' · ' + (parts.subscriber || '')), true, 280);
@@ -644,7 +648,7 @@ PAGE = r"""<!doctype html>
     if (!last) return;
     var after = showAfter;
     var items = [];
-    items.push({ t: 'البلد والشبكة ونوع الخط معروفين لأي حد من الرقم',
+    items.push({ t: 'البلد والشبكة الأصلية ونوع الخط معروفين لأي حد من الرقم',
       st: 'مش بيتغير', cls: 'same' });
     items.push({ t: 'رقمك بيظهر في Truecaller و GetContact',
       st: (after || (plan.tc && plan.gc)) ? 'اتشال' : 'ظاهر',
@@ -719,7 +723,7 @@ PAGE = r"""<!doctype html>
     var lines = [];
     if (last) {
       lines.push('رقمي ' + last.international);
-      lines.push('البلد: ' + last.country + ' | الشبكة: ' + last.carrier + ' | نوع الخط: ' + last.type);
+      lines.push('البلد: ' + last.country + ' | الشبكة الأصلية: ' + last.carrier + ' | نوع الخط: ' + last.type);
       if (last.region) lines.push('المنطقة: ' + last.region);
     } else {
       lines.push('خطة قفل الرقم');
