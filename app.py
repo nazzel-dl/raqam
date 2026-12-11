@@ -145,8 +145,8 @@ PAGE = r"""<!doctype html>
     box-shadow:0 12px 30px rgba(34,197,94,.25)}
   h1{margin:0;font-size:26px;letter-spacing:-.5px}
   .sub{margin:6px 0 0;color:var(--dim);font-size:14px;line-height:1.7}
-  form{display:flex;gap:8px;margin-top:16px}
-  .field{position:relative;flex:1}
+  form{display:block;margin-top:16px}
+  .field{position:relative}
   input{width:100%;height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line);
     background:var(--card);color:var(--txt);font-size:17px;font-family:inherit;outline:none}
   input:focus{border-color:rgba(34,197,94,.5)}
@@ -209,7 +209,7 @@ PAGE = r"""<!doctype html>
 
   <section class="card hidden" id="result">
     <div><span id="badge" class="badge">رقم صحيح</span></div>
-    <h2 id="numtitle" style="margin-top:10px"></h2>
+    <h2 id="numtitle" dir="ltr" style="margin-top:10px;text-align:right"></h2>
     <div class="rows" id="rows"></div>
     <div class="note hidden" id="note"></div>
   </section>
